@@ -2,11 +2,13 @@
 
 ## 1. Project Description
 
-VoltEdge is a Python-based electricity billing and consumption analysis system for an electricity distribution company in Nagpur.
+VoltEdge is a Python-based Smart Meter Billing and Consumption Analytics System developed for an electricity distribution company in Nagpur.
 
-The system manages customers, meters, electricity readings, tariffs and bills using an SQLite database.
+The system manages customers, meters, electricity readings, tariffs and bills using an SQLite relational database.
 
-It also uses Pandas for data cleaning and analysis and the Open-Meteo API for weather data.
+It uses Python for database operations, Pandas for data cleaning and analysis, and the Open-Meteo API for weather data collection.
+
+The project uses synthetic data to simulate a large electricity distribution system with 50,000 meters.
 
 ## 2. Technologies Used
 
@@ -14,21 +16,25 @@ It also uses Pandas for data cleaning and analysis and the Open-Meteo API for we
 - SQLite
 - Pandas
 - Requests
-- Pytest
+- Faker
 - Open-Meteo API
+- Pytest
+- Git and GitHub
 
 ## 3. Project Features
 
-- Customer management
-- Meter management
-- Electricity reading management
-- Bill generation using slab-wise tariffs
-- Total electricity consumption analysis
-- Top 5 meters by consumption
-- Data cleaning using Pandas
-- Customer consumption analysis
-- Weather data collection
-- Automated testing using Pytest
+- Customer, meter, reading and bill management (CRUD operations).
+- Slab-wise electricity bill calculation using the Tariff class.
+- Total and highest electricity consumption analysis.
+- Synthetic data generation for 50,000 meters.
+- Data cleaning using Pandas.
+- Duplicate and invalid reading detection.
+- Customer-wise consumption analysis.
+- Monthly weather and electricity consumption comparison.
+- SQL analysis using JOIN, GROUP BY, CTE and window functions.
+- Consumption change analysis using SQL views.
+- Query performance analysis using indexes.
+- Error logging and automated testing using Pytest.
 
 ## 4. Project Structure
 
@@ -49,19 +55,25 @@ VoltEdge/
 ├── pipeline/
 │   ├── cleaning.py
 │   ├── analysis.py
-│   └── weather.py
+│   ├── weather.py
+│   └── etl.py
 │
 ├── tests/
 │   └── test_voltedge.py
 │
+├── logs/
 ├── schema.sql
 ├── seed.py
 ├── create_database.py
+├── check_data.py
+├── analysis.sql
 ├── requirements.txt
 └── README.md
 ```
 
 ## 5. Installation and Setup
+
+Clone the repository and open the project folder.
 
 Create a virtual environment:
 
@@ -81,27 +93,39 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## 6. Running the Project
+Create the data folder:
 
-Create the database:
+```bash
+mkdir -p data logs
+```
+
+## 6. Database Creation and Data Generation
+
+Create the SQLite database:
 
 ```bash
 python create_database.py
 ```
 
-Insert sample data:
+Generate synthetic data:
 
 ```bash
 python seed.py
 ```
 
-Run the application:
+The seed script generates data for 50,000 customers and meters, with 12 months of electricity readings and bills per meter.
+
+## 7. Running the Application
+
+Start the menu-driven CLI application:
 
 ```bash
 python -m src.main
 ```
 
-## 7. Running Data Processing
+The application supports customer, meter, reading and bill management, along with consumption analytics.
+
+## 8. Data Processing and Analysis
 
 Clean electricity readings:
 
@@ -109,29 +133,41 @@ Clean electricity readings:
 python -m pipeline.cleaning
 ```
 
-Analyse customer consumption:
+Analyse customer consumption and compare it with weather data:
 
 ```bash
 python -m pipeline.analysis
 ```
 
-Fetch and load weather data:
+Fetch and load historical weather data:
 
 ```bash
 python -m pipeline.weather
 ```
 
-## 8. Running Tests
+## 9. SQL Analysis
 
-Run the test suite:
+The `analysis.sql` file contains queries demonstrating:
+
+- SQL joins and aggregate functions.
+- GROUP BY and CTE.
+- RANK and running totals using window functions.
+- Views to identify consumption changes greater than 50%.
+- Index creation and query performance comparison using EXPLAIN QUERY PLAN.
+
+## 10. Testing
+
+Run automated tests:
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-## 9. Database
+The project uses Pytest to test slab-wise tariff calculations.
 
-The project uses SQLite with the following main tables:
+## 11. Database Tables
+
+The SQLite database contains six main tables:
 
 - Customers
 - Meters
@@ -140,10 +176,10 @@ The project uses SQLite with the following main tables:
 - Tariffs
 - Weather
 
-Foreign keys and database constraints help maintain data integrity.
+Primary keys, foreign keys, UNIQUE constraints and CHECK constraints help maintain data integrity.
 
-## 10. Conclusion
+## 12. Logging and Version Control
 
-VoltEdge demonstrates how Python, SQL and Pandas can be used together to manage electricity billing, clean data and analyse customer consumption.
+The project uses Python logging to record database connection errors.
 
-The system also collects weather information to support further consumption analysis.
+Git is used for version control, and GitHub is used to maintain the
